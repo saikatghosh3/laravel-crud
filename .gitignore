@@ -1,0 +1,156 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+
+
+steps :
+
+Laravel CRUD অ্যাপ বানানোর ধাপগুলো (বাংলায়)
+১️⃣ ডাটাবেস তৈরি করা
+
+MySQL-এ একটি ডাটাবেস তৈরি করো (যেমন: my_crud)
+
+.env ফাইল এডিট করো:
+
+DB_DATABASE=my_crud
+DB_USERNAME=root
+DB_PASSWORD=your_password
+
+২️⃣ প্রোডাক্ট মাইগ্রেশন তৈরি করা
+
+Terminal এ চালাও:
+
+php artisan make:migration create_products_table --create=products
+
+
+database/migrations/xxxx_create_products_table.php এ লিখো:
+
+public function up(): void
+{
+    Schema::create('products', function (Blueprint $table) {
+        $table->id();
+        $table->string('name');
+        $table->text('description')->nullable();
+        $table->decimal('price', 8, 2);
+        $table->string('image')->nullable();
+        $table->timestamps();
+    });
+}
+
+
+মাইগ্রেশন চালাও:
+
+php artisan migrate
+
+৩️⃣ মডেল তৈরি করা
+
+Terminal এ চালাও:
+
+php artisan make:model Product
+
+
+app/Models/Product.php এ:
+
+protected $fillable = ['name', 'description', 'price', 'image'];
+
+৪️⃣ কন্ট্রোলার তৈরি করা
+
+Terminal এ চালাও:
+
+php artisan make:controller ProductController
+
+
+app/Http/Controllers/ProductController.php এ ৭টি ফাংশন যোগ করো:
+
+index() → সব প্রোডাক্ট দেখাবে
+
+create() → নতুন প্রোডাক্ট যোগ করার ফর্ম
+
+store() → প্রোডাক্ট সংরক্ষণ
+
+edit() → প্রোডাক্ট এডিট ফর্ম
+
+update() → প্রোডাক্ট আপডেট
+
+destroy() → প্রোডাক্ট মুছে ফেলা
+
+(ইমেজ আপলোডের কোডও এই ফাংশনগুলোতে থাকবে)
+
+৫️⃣ রুট তৈরি করা
+
+routes/web.php এ:
+
+use App\Http\Controllers\ProductController;
+
+Route::get('/', function() { return redirect()->route('products.index'); });
+Route::resource('products', ProductController::class);
+
+৬️⃣ ভিউ তৈরি করা
+
+resources/views/products/ ফোল্ডার তৈরি করো এবং ৩টি Blade ফাইল:
+
+index.blade.php → প্রোডাক্ট লিস্ট
+
+create.blade.php → নতুন প্রোডাক্ট যোগ করা
+
+edit.blade.php → প্রোডাক্ট এডিট করা
+
+এখানে তুমি HTML table/form ব্যবহার করবে।
+Tailwind বা layout এই ধাপে লাগবে না, পরে দিতে পারবে।
+
+৭️⃣ ইমেজ আপলোডের জন্য ফোল্ডার তৈরি করা
+
+public/images ফোল্ডার তৈরি করো
+
+সব আপলোড করা ছবি এখানে যাবে
+
+৮️⃣ সার্ভার চালানো
+
+Terminal এ:
+
+php artisan serve
+
+
+এবার ব্রাউজারে গিয়ে দেখো:
+
+http://127.0.0.1:8000/products
+
+✅ সংক্ষেপে
+
+ডাটাবেস তৈরি + .env ঠিক করা
+
+মাইগ্রেশন তৈরি + চালানো
+
+মডেল তৈরি
+
+কন্ট্রোলার তৈরি + CRUD ফাংশন লেখা
+
+রাউটিং তৈরি
+
+Blade ভিউ তৈরি (index, create, edit)
+
+public/images ফোল্ডার বানানো (ইমেজ আপলোডের জন্য)
+
+php artisan serve চালানো
