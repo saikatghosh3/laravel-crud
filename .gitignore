@@ -1,15 +1,12 @@
 *.log
 .DS_Store
-.env
 .env.backup
-.env.production
 .phpactor.json
 .phpunit.result.cache
 /.fleet
 /.idea
 /.nova
 /.phpunit.cache
-/.vscode
 /.zed
 /auth.json
 /node_modules
@@ -154,3 +151,12 @@ Blade ভিউ তৈরি (index, create, edit)
 public/images ফোল্ডার বানানো (ইমেজ আপলোডের জন্য)
 
 php artisan serve চালানো
+
+# Environment variables & secrets (added by GitHub Guardian)
+*.env
+!.env.example
+!.env.sample
+.envrc
+.venv/
+venv/
+config.bat
